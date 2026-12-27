@@ -1,9 +1,9 @@
-﻿namespace UrlShortener.Domain.Entities;
+﻿using Microsoft.AspNetCore.Identity;
 
-public class User
+namespace UrlShortener.Domain.Entities;
+
+public class User  : IdentityUser<Guid>
 {
-    public Guid Id { get; set; }
-    public string FullName { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime? SubscriptionExpiresAt { get; set; }
 }

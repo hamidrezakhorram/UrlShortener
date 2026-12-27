@@ -1,6 +1,6 @@
 ﻿namespace UrlShortener.Domain.Enums;
 
-public enum UserRoles
+public enum UserRole
 {
     Admin =1,
     User=2,
