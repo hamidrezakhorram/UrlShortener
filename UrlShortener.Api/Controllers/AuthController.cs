@@ -62,7 +62,7 @@ public class AuthController : ControllerBase
             return Ok(new ResponseDto
             {
                 IsSuccess = true,
-                Message =  "Successfully logged"
+                Message = result
             });
 
         }
