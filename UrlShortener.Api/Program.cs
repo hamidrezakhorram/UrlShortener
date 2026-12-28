@@ -2,6 +2,7 @@ using DotNetEnv;
 using Microsoft.OpenApi;
 using UrlShortener.Application;
 using UrlShortener.Infrastructure;
+using UrlShortener.Persistence;
 using UrlShortener.Security;
 
 Env.NoClobber().Load();
@@ -45,7 +46,7 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddSecurityServices(builder.Configuration);
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices();
-
+builder.Services.AddPersistenceServices(builder.Configuration);
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
