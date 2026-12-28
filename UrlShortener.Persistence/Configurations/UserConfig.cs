@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using UrlShortener.Domain.Entities;
 
-namespace UrlShortener.Security.Configurations;
+namespace UrlShortener.Persistence.Configurations;
 
 public class UserConfig :IEntityTypeConfiguration<User>
 {

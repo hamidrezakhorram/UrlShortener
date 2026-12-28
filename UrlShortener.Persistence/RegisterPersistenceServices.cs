@@ -1,8 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using UrlShortener.Application.Contracts.Persistence;
 using UrlShortener.Application.Contracts.Repositories;
+using UrlShortener.Domain.Entities;
 using UrlShortener.Persistence.Repositories;
 using UrlShortener.Persistence.UnitsOfWorks;
 
@@ -20,6 +22,13 @@ public static class RegisterPersistenceServices
         services.AddScoped<IUnitOfWork, UnitOfWorkEfCore>();
         services.AddScoped<ILinkRepository, LinkRepository>();
         services.AddScoped<IClickEventRepository, ClickEventRepository>();
+        
+        
         return services;
+    }
+    
+    public static IdentityBuilder AddIdentityStores(this IdentityBuilder builder)
+    {
+        return builder.AddEntityFrameworkStores<UrlShortenerDbContext>();
     }
 }

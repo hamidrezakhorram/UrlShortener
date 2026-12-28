@@ -13,19 +13,14 @@ namespace UrlShortener.Security;
 
 public static class RegisterSecurityServices
 {
-     public static IServiceCollection AddSecurityServices(
+     public static IdentityBuilder  AddSecurityServices(
         this IServiceCollection services,
         IConfiguration configuration)
     {
         
-        services.AddDbContext<UrlShortenerSecurityDbContext>(options =>
-        {
-            options.UseSqlServer(
-                configuration.GetConnectionString("DefaultConnection"));
-        });
-
+        
         // Identity
-        services.AddIdentityCore<User>(options =>
+       var identityBuilder = services.AddIdentityCore<User>(options =>
         {
             options.User.RequireUniqueEmail = true;
 
@@ -48,7 +43,6 @@ public static class RegisterSecurityServices
                 TokenOptions.DefaultEmailProvider;
         })
         .AddRoles<IdentityRole<Guid>>()
-        .AddEntityFrameworkStores<UrlShortenerSecurityDbContext>()
         .AddSignInManager()
         .AddDefaultTokenProviders();
 
@@ -116,6 +110,6 @@ public static class RegisterSecurityServices
         services.AddScoped<IIdentityService, IdentityService>();
         services.AddScoped<IJwtTokenService, JwtTokenService>();
 
-        return services;
+        return identityBuilder;
     }
 }
