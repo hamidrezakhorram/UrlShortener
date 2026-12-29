@@ -5,6 +5,7 @@ using UrlShortener.Api.Dtos;
 using UrlShortener.Api.Dtos.Link;
 using UrlShortener.Application.Features.Link.Commands.CreateShortLink;
 using UrlShortener.Application.Features.Link.Queries.GetLink;
+using UrlShortener.Application.Features.Link.Queries.GetLinkClickStatics;
 
 namespace UrlShortener.Api.Controllers;
 [ApiController]
@@ -45,6 +46,23 @@ public class LinkController : ControllerBase
                     Message = e.Message
                 });
         }
+    }
+
+    [Authorize]
+    [HttpGet("api/link/statics")]
+    public async Task<IActionResult> GetStatics()
+    {
+        var userId =new Guid(User.FindFirst("sub")?.Value);
+        var query = new GetLinkStaticsQuery
+        {
+            UserId = userId,
+        };
+        var result = await _sender.Send(query);
+        return Ok(new ResponseDto
+        {
+            IsSuccess = true,
+            Message = result
+        });
     }
 
 
