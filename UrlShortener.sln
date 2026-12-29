@@ -27,6 +27,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.Persistence", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.Api", "UrlShortener.Api\UrlShortener.Api.csproj", "{261309D8-6C6D-44B4-A286-D85490165898}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.UnitTests", "UrlShortener.UnitTests\UrlShortener.UnitTests.csproj", "{71C28F05-3E77-41EF-AB69-EF8D6C9FD012}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -42,6 +44,7 @@ Global
 		{A2BC29DF-E6D2-4178-A94B-20140EDE343C} = {8E8E7B9C-CFBE-4CBD-8134-C67EF845DB21}
 		{63AD8121-0CA3-4336-AB37-5A67C6351A38} = {8E8E7B9C-CFBE-4CBD-8134-C67EF845DB21}
 		{261309D8-6C6D-44B4-A286-D85490165898} = {E9DFEBD3-3341-4636-BBE6-1429422A9FF3}
+		{71C28F05-3E77-41EF-AB69-EF8D6C9FD012} = {7B3913E3-4BA6-4AA1-88DC-5BA657AF2584}
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{2C0ECBDD-E4CF-4747-8BF1-80E934A6A75F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -68,5 +71,9 @@ Global
 		{261309D8-6C6D-44B4-A286-D85490165898}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{261309D8-6C6D-44B4-A286-D85490165898}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{261309D8-6C6D-44B4-A286-D85490165898}.Release|Any CPU.Build.0 = Release|Any CPU
+		{71C28F05-3E77-41EF-AB69-EF8D6C9FD012}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{71C28F05-3E77-41EF-AB69-EF8D6C9FD012}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{71C28F05-3E77-41EF-AB69-EF8D6C9FD012}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{71C28F05-3E77-41EF-AB69-EF8D6C9FD012}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
