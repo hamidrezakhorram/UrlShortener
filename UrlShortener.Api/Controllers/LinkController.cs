@@ -4,10 +4,10 @@ using Microsoft.AspNetCore.Mvc;
 using UrlShortener.Api.Dtos;
 using UrlShortener.Api.Dtos.Link;
 using UrlShortener.Application.Features.Link.Commands.CreateShortLink;
+using UrlShortener.Application.Features.Link.Queries.GetLink;
 
 namespace UrlShortener.Api.Controllers;
 [ApiController]
-[Route("api/link")]
 public class LinkController : ControllerBase
 {
     private readonly ISender _sender;
@@ -16,7 +16,7 @@ public class LinkController : ControllerBase
         _sender = sender;
     }
 
-    [HttpPost("shortLink")]
+    [HttpPost("api/link/shortLink")]
     [Authorize]
     public async Task<IActionResult> Post([FromBody] CreateShortLinkRequestDto request)
     {
@@ -45,5 +45,21 @@ public class LinkController : ControllerBase
                     Message = e.Message
                 });
         }
+    }
+
+
+    [HttpGet("{shortUrl}")]
+    public async Task<IActionResult> Get(string shortUrl)
+    {
+        var query = new GetLinkQuery
+        {
+            ShortCode = shortUrl
+        };
+        var result = await _sender.Send(query);
+        if (result == null)
+        {
+            return NotFound();
+        }
+        return Redirect(result.OriginalUrl);
     }
 }
