@@ -1,4 +1,7 @@
-﻿using UrlShortener.Application.Contracts.Persistence;
+﻿using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using UrlShortener.Application.Contracts.Persistence;
+using UrlShortener.Application.Exceptions;
 
 namespace UrlShortener.Persistence.UnitsOfWorks;
 
@@ -13,7 +16,17 @@ public class UnitOfWorkEfCore : IUnitOfWork
     
     public async Task Commit()
     {
-        await _db.SaveChangesAsync();
+        try
+        {
+            await _db.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex)
+            when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+        {
+            _db.ChangeTracker.Clear(); 
+            throw new UniqueConstraintViolationException();
+        }
+        
     }
 
     public Task Rollback()

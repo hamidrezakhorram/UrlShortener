@@ -9,13 +9,13 @@ public class Link
     public string OriginalUrl { get; private set; }
     public string ShortCode { get; private set; }
     public DateTime CreatedAt { get; private set; }
-    public DateTime ExpiresAt { get; private set; }
+    public DateTime? ExpiresAt { get; private set; }
     public User? User { get; private set; }
     
     
     private  Link(){}
 
-    public Link(Guid userId ,string shortCode, string originalUrl , DateTime expiresAt)
+    public Link(Guid userId ,string shortCode, string originalUrl , DateTime? expiresAt)
     {
         if (expiresAt <= DateTime.UtcNow)
         {
