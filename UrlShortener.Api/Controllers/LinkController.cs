@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using UrlShortener.Api.Dtos;
 using UrlShortener.Api.Dtos.Link;
-using UrlShortener.Application.Features.Link.CreateShortLink;
+using UrlShortener.Application.Features.Link.Commands.CreateShortLink;
 
 namespace UrlShortener.Api.Controllers;
 [ApiController]

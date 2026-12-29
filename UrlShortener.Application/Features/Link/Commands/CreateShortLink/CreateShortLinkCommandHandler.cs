@@ -5,20 +5,17 @@ using UrlShortener.Application.Contracts.Repositories;
 using UrlShortener.Application.Exceptions;
 using UrlShortener.Domain.Entities;
 
-namespace UrlShortener.Application.Features.Link.CreateShortLink;
+namespace UrlShortener.Application.Features.Link.Commands.CreateShortLink;
 
 public class CreateShortLinkCommandHandler : IRequestHandler<CreateShortLinkCommand , string>
 {
     private readonly ILinkRepository _linkRepository;
-    private readonly IClickEventRepository _clickEventRepository;
     private readonly IUnitOfWork _unitOfWork;
     
-    public CreateShortLinkCommandHandler(ILinkRepository repository ,  IUnitOfWork unitOfWork 
-    , IClickEventRepository clickEventRepository)
+    public CreateShortLinkCommandHandler(ILinkRepository repository ,  IUnitOfWork unitOfWork)
     {
         _linkRepository = repository;
         _unitOfWork = unitOfWork;
-        _clickEventRepository = clickEventRepository;
     }
     
     public async Task<string> Handle(CreateShortLinkCommand request, CancellationToken cancellationToken)
@@ -35,8 +32,6 @@ public class CreateShortLinkCommandHandler : IRequestHandler<CreateShortLinkComm
             try
             {
                 var result= await _linkRepository.Add(link);
-                var clickEvent = new ClickEvent(result.Id);
-                await _clickEventRepository.Add(clickEvent);
                 await _unitOfWork.Commit();
                 return result.ShortCode;
             }

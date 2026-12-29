@@ -1,6 +1,6 @@
 ﻿using MediatR;
 
-namespace UrlShortener.Application.Features.Link.CreateShortLink;
+namespace UrlShortener.Application.Features.Link.Commands.CreateShortLink;
 
 public class CreateShortLinkCommand :IRequest<string>
 {

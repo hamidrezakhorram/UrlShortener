@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace UrlShortener.Application.Features.Link.CreateShortLink;
+namespace UrlShortener.Application.Features.Link.Commands.CreateShortLink;
 
 public class CreateShortLinkCommandValidator : AbstractValidator<CreateShortLinkCommand>
 {
