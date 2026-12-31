@@ -19,5 +19,7 @@
     &lt;TestId&gt;xUnit::71C28F05-3E77-41EF-AB69-EF8D6C9FD012::net10.0::UrlShortener.UnitTests.Application.Features.Auth.SendVerificationCodeCommandHandlerTests.Handler_UserNotUnconfirmed_ReturnsFalse&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;xUnit::71C28F05-3E77-41EF-AB69-EF8D6C9FD012::net10.0::UrlShortener.UnitTests.Application.Features.Auth.SendVerificationCodeCommandHandlerTests&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;xUnit::71C28F05-3E77-41EF-AB69-EF8D6C9FD012::net10.0::UrlShortener.UnitTests.Application.Features.Auth.ConfirmVerificationCodeCommandHandlerTests&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::71C28F05-3E77-41EF-AB69-EF8D6C9FD012::net10.0::UrlShortener.UnitTests.Application.Features.Auth.CreateRefreshTokenCommandHandlerTests.Handle_CreatesRefreshToken_Successfully&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::71C28F05-3E77-41EF-AB69-EF8D6C9FD012::net10.0::UrlShortener.UnitTests.Application.Features.Auth.CreateRefreshTokenCommandHandlerTests.Handle_CreatesRefreshToken_ReturnsNull&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
