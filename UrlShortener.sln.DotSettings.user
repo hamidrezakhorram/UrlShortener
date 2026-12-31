@@ -4,5 +4,7 @@
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=ee5c309e_002D9f17_002D46f4_002Db7a2_002D5adb314a3df7/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="Constructor_CreateLink_ThrowBusinessException" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;TestAncestor&gt;&#xD;
     &lt;TestId&gt;xUnit::71C28F05-3E77-41EF-AB69-EF8D6C9FD012::net10.0::UrlShortener.UnitTests.Domain.Entities.LinkTests&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::71C28F05-3E77-41EF-AB69-EF8D6C9FD012::net10.0::UrlShortener.UnitTests.Application.Features.Link.CreateShortLinkCommandHandlerTests.Handler_CreateShortLink_ReturnShortLink&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::71C28F05-3E77-41EF-AB69-EF8D6C9FD012::net10.0::UrlShortener.UnitTests.Application.Features.Link.CreateShortLinkCommandHandlerTests.Handler_CreateShortLink_ThrowShortCodeGenerationException&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
