@@ -23,7 +23,8 @@ public class SendVerificationCodeCommandHandler : IRequestHandler<SendVerificati
         {
             var code = await _identity.GenerateVerificationCode(id.Value.Id);
             await _notification.SendVerificationCode(id.Value.Email, code);
+            return true;
         }
-        return true;
+        return false;
     }
 }

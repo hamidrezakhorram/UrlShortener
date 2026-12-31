@@ -115,12 +115,22 @@ public class AuthController : ControllerBase
     {
         try
         {
-            await _sender.Send(command, ct);
-            return Ok(new ResponseDto
-            {
-                IsSuccess = true,
-                Message = "Email  sent successfully" 
-            });
+             var result = await _sender.Send(command, ct);
+             if (result)
+             {
+                 return Ok(new ResponseDto
+                 {
+                     IsSuccess = true,
+                     Message = "Email  sent successfully" 
+                 });
+             }
+
+             return BadRequest(new ResponseDto
+             {
+                 IsSuccess = false,
+                 Message = "User not registered or is already confirmed"
+             });
+
 
         }
         catch (Exception e)
