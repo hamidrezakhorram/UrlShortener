@@ -25,6 +25,7 @@ public static class RegisterApplicationServices
 
         // AutoMapper
         services.AddAutoMapper(cfg => { }, assembly);
+        services.AddSingleton(TimeProvider.System);
 
         return services;
     }

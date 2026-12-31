@@ -13,16 +13,19 @@ public class GetLinkQueryHandler : IRequestHandler<GetLinkQuery , GetLinkDto?>
     private readonly IClickEventRepository _clickEventRepository;
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
+    private readonly TimeProvider _timeProvider;
 
     public GetLinkQueryHandler(ILinkRepository linkRepository
         , IClickEventRepository clickEventRepository
         , IUnitOfWork unitOfWork
-        , IMapper mapper)
+        , IMapper mapper
+        , TimeProvider timeProvider)
     {
         _linkRepository = linkRepository;
         _clickEventRepository = clickEventRepository;
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _timeProvider = timeProvider;
     }
     
     
@@ -35,7 +38,7 @@ public class GetLinkQueryHandler : IRequestHandler<GetLinkQuery , GetLinkDto?>
         {
             return null;
         }
-        if (link.ExpiresAt < DateTime.UtcNow)
+        if (link.ExpiresAt < _timeProvider.GetUtcNow().UtcDateTime)
         {
             throw new BusinessRuleException("Link is  expired");
         }

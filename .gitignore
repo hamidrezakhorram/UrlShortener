@@ -6,3 +6,4 @@ riderModule.iml
 /.idea
 UrlShortener.Api/.env
 UrlShortener.Api/.env
+*.user
