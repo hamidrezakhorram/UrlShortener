@@ -34,8 +34,12 @@ public class CreateShortLinkCommandHandlerTests
             UserId = userId,
             ExpiresAt = expiresAt
         };
-        
+        _linkRepository.Add(Arg.Any<UrlShortener.Domain.Entities.Link>())
+            .Returns(call => call.Arg<UrlShortener.Domain.Entities.Link>());
         var result = await _handler.Handle(command, CancellationToken.None);
+        Assert.Equal(7, result.Length);
+        
+       await _unitOfWork.Received().Commit();
         
     }
 
